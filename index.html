@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Reto de Toques</title>
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    background-color: #f2f2f2;
+}
+button {
+    padding: 15px;
+    margin: 10px;
+    font-size: 18px;
+}
+#gameArea {
+    display: none;
+}
+</style>
+</head>
+<body>
+
+<h1>🎮 Reto de Toques</h1>
+<h2>Elige un personaje</h2>
+
+<button onclick="startGame('Alexa', 40)">Alexa (Récord 40)</button>
+<button onclick="startGame('Alejandro', 60)">Alejandro (Récord 60)</button>
+<button onclick="startGame('Manuela', 80)">Manuela (Récord 80)</button>
+<button onclick="startGame('Yuli', 100)">Yuli (Récord 100)</button>
+
+<div id="gameArea">
+    <h2 id="characterName"></h2>
+    <h3 id="timer">Tiempo: 10</h3>
+    <h3 id="score">Toques: 0</h3>
+    <button onclick="tap()">¡Toca aquí!</button>
+</div>
+
+<script>
+let timeLeft = 10;
+let score = 0;
+let record = 0;
+let interval;
+
+function startGame(name, rec) {
+    record = rec;
+    score = 0;
+    timeLeft = 10;
+    document.getElementById("characterName").innerText = "Supera el récord de " + name;
+    document.getElementById("gameArea").style.display = "block";
+    document.getElementById("score").innerText = "Toques: 0";
+    document.getElementById("timer").innerText = "Tiempo: 10";
+
+    interval = setInterval(function() {
+        timeLeft--;
+        document.getElementById("timer").innerText = "Tiempo: " + timeLeft;
+        if (timeLeft <= 0) {
+            clearInterval(interval);
+            if (score > record) {
+                alert("🏆 ¡Nuevo récord! Has ganado.");
+            } else {
+                alert("😅 No superaste el récord. Intenta otra vez.");
+            }
+        }
+    }, 1000);
+}
+
+function tap() {
+    if (timeLeft > 0) {
+        score++;
+        document.getElementById("score").innerText = "Toques: " + score;
+    }
+}
+</script>
+
+</body>
+</html>
